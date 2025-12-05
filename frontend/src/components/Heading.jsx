@@ -1,4 +1,6 @@
+import React from 'react';
 import TagLine from "./Tagline";
+              {/*head of everything*/}
 
 const Heading = ({ className, title, text, tag }) => {
   return (
@@ -12,4 +14,4 @@ const Heading = ({ className, title, text, tag }) => {
   );
 };
 
-export default Heading;
+export default React.memo(Heading);

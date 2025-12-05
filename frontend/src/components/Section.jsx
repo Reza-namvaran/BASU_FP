@@ -1,27 +1,38 @@
-import SectionSvg from '../assets/svg/SectionSvg';
+import SectionSvg from "../assets/svg/SectionSvg";
 
-const Section = ({className, id, crossess, crossesOffset, customPadding, children}) => {
-    return (
-        <div id={id} className={`relative ${customPadding || `py-10 lg:py-16 xl:py-20 ${crossess ? 'lg:py-32 xl:py-40' : ''} 
-            ${className || ''}`} `}>
-            
-            {children}
+              {/*here we make a layout and a body for every section and part*/}
 
-            <div className='hidden absolute top-0 left-5 w-0.25 h-full bg-stroke-1 pointer-events-none md:block lg:left-7.5 xl:left-10 ' />
-            <div className='hidden absolute top-0 right-5 w-0.25 h-full bg-stroke-1 pointer-events-none md:block lg:right-7.5 xl:right-10 ' />
+const Section = ({
+  className = "",
+  id,
+  crosses = false,
+  crossesOffset = "",
+  customPadding,
+  children,
+}) => {
+  const basePadding = customPadding || "py-10 lg:py-16 xl:py-20";
+  const extraPadding = crosses ? " lg:py-32 xl:py-40" : "";
 
-            {crossess && (
-                <>
-                    <div
-                        className={`hidden absolute top-0 left-7.5 right-7.5 h-0.25 bg-stroke-1 ${
-                        crossesOffset && crossesOffset
-                        } pointer-events-none lg:block xl:left-10 right-10`}
-                    />
-                    <SectionSvg />
-                </>
-            )}
-        </div>
-    );
-}
+  return (
+    <section
+      id={id}
+      className={`relative ${basePadding}${extraPadding} ${className}`}
+    >
+      <div className="pointer-events-none absolute inset-y-0 left-5 hidden w-px bg-stroke-1 md:block lg:left-7.5 xl:left-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-5 hidden w-px bg-stroke-1 md:block lg:right-7.5 xl:right-10" />
+
+      {children}
+
+      {crosses && (
+        <>
+          <div
+            className={`pointer-events-none absolute top-0 left-7.5 right-7.5 hidden h-px bg-stroke-1 lg:block xl:left-10 xl:right-10 ${crossesOffset}`}
+          />
+          <SectionSvg />
+        </>
+      )}
+    </section>
+  );
+};
 
 export default Section;
